@@ -395,7 +395,7 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             } else if (currentPhase == FlightPlanComputer.FlightPhase.LANDING) {
                 addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.go_around")))
                 currentPhase = FlightPlanComputer.FlightPhase.GO_AROUND
-            } else if (currentPhase == FlightPlanComputer.FlightPhase.GO_AROUND) {
+            } else if (currentPhase == FlightPlanComputer.FlightPhase.APPROACH || currentPhase == FlightPlanComputer.FlightPhase.GO_AROUND) {
                 // Don't switch phase
             } else if (i < cruiseStart && currentPhase != FlightPlanComputer.FlightPhase.CLIMB) {
                 addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.climb")))
