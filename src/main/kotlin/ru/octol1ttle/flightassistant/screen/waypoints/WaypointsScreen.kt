@@ -36,7 +36,8 @@ class WaypointsScreen(parent: Screen) : FABaseScreen(parent, Component.translata
         }.bounds(max(this.centerX + 50, this.width * 3 / 4 - 150), 5, 150, 20).build())
 
         this.addRenderableWidget(Button.builder(Component.literal("+")) {
-            state.waypoints.add(WaypointsScreenState.Waypoint())
+            val blockPos = computers.data.player.blockPosition()
+            state.waypoints.add(WaypointsScreenState.Waypoint(blockPos.x, blockPos.z, blockPos.y))
             if (state.waypoints.size == 1) {
                 state.tracking = ActiveSegment.Direct(0)
                 state.syncedWithComputer = false
