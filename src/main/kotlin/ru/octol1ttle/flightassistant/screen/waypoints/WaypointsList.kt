@@ -132,7 +132,8 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
                 }
             } else {
                 if (anyDragging && hovering) {
-                    guiGraphics.hLine(x - 3, width - 80, top - 3, grayColor)
+                    val y = if (mouseY >= top + ITEM_HEIGHT / 2) top + ITEM_HEIGHT else top
+                    guiGraphics.hLine(x - 3, width - 80, y - 3, grayColor)
                 }
             }
 
@@ -270,7 +271,9 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             val waypoints = list.state.waypoints
             if (this.isDragging) {
                 if (entryAtPosition is WaypointEntry && entryAtPosition.state != this.state && waypoints.remove(this.state)) {
-                    waypoints.add(waypoints.indexOf(entryAtPosition.state), this.state)
+                    val top = list.getRowTop(list.toListIndex(entryAtPosition.index))
+                    val offset = if (mouseY >= top + ITEM_HEIGHT / 2) 1 else 0
+                    waypoints.add(waypoints.indexOf(entryAtPosition.state) + offset, this.state)
                     list.rebuildEntries()
                     callSuper()
                     return true
@@ -336,8 +339,8 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             }
             null -> {}
         }
-        if (children().any(Entry::isDragging) && mouseY > endY) {
-            guiGraphics.renderOutline(this.rowLeft + 32, endY, width - 70, 1, grayColor)
+        if (children().any(Entry::isDragging) && mouseY >= endY) {
+            guiGraphics.hLine(this.rowLeft + 32, width - 80, endY - 3, grayColor)
         }
     }
 
