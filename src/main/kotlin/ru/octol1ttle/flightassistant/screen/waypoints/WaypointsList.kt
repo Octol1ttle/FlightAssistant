@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.*
 import net.minecraft.client.gui.components.events.GuiEventListener
 import net.minecraft.client.gui.narration.NarratableEntry
+import net.minecraft.core.Direction.Axis
 import net.minecraft.network.chat.Component
 import ru.octol1ttle.flightassistant.FlightAssistant.mc
 import ru.octol1ttle.flightassistant.api.computer.ComputerBus
@@ -53,15 +54,16 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
         private val otherWidth = mc.font.width("99999") + 5
 
         private val xEditBox = TypeStrictEditBox(0, 0, coordWidth, font.lineHeight,
-            state.posX, { state.posX = it },
-            String::toIntOrNullWithFallback, TypeStrictEditBox.XZ_FILTER)
+            state::posX,
+            { TypeStrictEditBox.convertAsCoordinates(computers, Axis.X, it) }, TypeStrictEditBox.XZ_FILTER)
         private val zEditBox = TypeStrictEditBox(0, 0, coordWidth, font.lineHeight,
-            state.posZ, { state.posZ = it },
-            String::toIntOrNullWithFallback, TypeStrictEditBox.XZ_FILTER)
+            state::posZ,
+            { TypeStrictEditBox.convertAsCoordinates(computers, Axis.Z, it) }, TypeStrictEditBox.XZ_FILTER)
         private val altitudeEditBox = TypeStrictEditBox(0, 0, otherWidth, font.lineHeight,
-            state.altitude, { state.altitude = it },
-            String::toIntOrNullWithFallback) { it in -1000..10000 }
-        private val speedEditBox = TypeStrictEditBox(0, 0, otherWidth, font.lineHeight, state.speed, { state.speed = it },
+            state::altitude,
+            { TypeStrictEditBox.convertAsCoordinates(computers, Axis.Y, it) }) { it in -1000..10000 }
+        private val speedEditBox = TypeStrictEditBox(0, 0, otherWidth, font.lineHeight,
+            state::speed,
             String::toIntOrNullWithFallback) { it >= 0 }
 
         private val setTakeoffButton = Button.builder(Component.translatable("menu.flightassistant.fms.phase_marker.takeoff")) {

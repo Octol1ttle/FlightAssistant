@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.events.GuiEventListener
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.core.Direction.Axis
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
 import ru.octol1ttle.flightassistant.api.util.extensions.toFloatOrNullWithFallback
@@ -88,16 +89,16 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
             AutoFlightScreenState.ThrustMode.SPEED -> {
                 val string: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(baseX, baseY, Component.translatable("menu.flightassistant.autoflight.target.speed")))
                 refreshableElements.add(string)
-                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth, baseHeight, state.targetSpeed, { state.targetSpeed = it }, String::toIntOrNullWithFallback) { it >= 0 }))
+                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth, baseHeight, state::targetSpeed, String::toIntOrNullWithFallback) { it >= 0 }))
             }
 
             AutoFlightScreenState.ThrustMode.VERTICAL_PROFILE -> {
                 val climbString: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(baseX, baseY, Component.translatable("menu.flightassistant.autoflight.target.climb_thrust")))
                 refreshableElements.add(climbString)
-                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(climbString.x + climbString.width, climbString.y - 2, baseWidth, baseHeight, state.climbThrustPercent, { state.climbThrustPercent = it }, String::toIntOrNullWithFallback, { it in 0..100 })))
+                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(climbString.x + climbString.width, climbString.y - 2, baseWidth, baseHeight, state::climbThrustPercent, String::toIntOrNullWithFallback, { it in 0..100 })))
                 val descendString: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(baseX, baseY + 16, Component.translatable("menu.flightassistant.autoflight.target.descend_thrust")))
                 refreshableElements.add(descendString)
-                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(descendString.x + descendString.width, descendString.y - 2, baseWidth, baseHeight, state.descendThrustPercent, { state.descendThrustPercent = it }, String::toIntOrNullWithFallback, { it in 0..100 })))
+                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(descendString.x + descendString.width, descendString.y - 2, baseWidth, baseHeight, state::descendThrustPercent, String::toIntOrNullWithFallback, { it in 0..100 })))
             }
 
             AutoFlightScreenState.ThrustMode.FLIGHT_PLAN -> Unit
@@ -109,13 +110,13 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
             AutoFlightScreenState.VerticalMode.PITCH -> {
                 val string: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(baseX, baseY, Component.translatable("menu.flightassistant.autoflight.target.pitch")))
                 refreshableElements.add(string)
-                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth, baseHeight, state.targetPitch, { state.targetPitch = it }, String::toFloatOrNullWithFallback, { it in -90.0f..90.0f })))
+                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth, baseHeight, state::targetPitch, String::toFloatOrNullWithFallback) { it in -90.0f..90.0f }))
             }
 
             AutoFlightScreenState.VerticalMode.ALTITUDE -> {
                 val string: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(baseX, baseY, Component.translatable("menu.flightassistant.autoflight.target.altitude")))
                 refreshableElements.add(string)
-                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth, baseHeight, state.targetAltitude, { state.targetAltitude = it }, String::toIntOrNullWithFallback)))
+                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth, baseHeight, state::targetAltitude, { TypeStrictEditBox.convertAsCoordinates(computers, Axis.Y, it) })))
             }
 
             AutoFlightScreenState.VerticalMode.FLIGHT_PLAN -> Unit
@@ -130,7 +131,7 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
                 refreshableElements.add(
                     this.addRenderableWidget(
                         TypeStrictEditBox(
-                            string.x + string.width, string.y - 2, baseWidth, baseHeight, state.targetHeading, { state.targetHeading = it },
+                            string.x + string.width, string.y - 2, baseWidth, baseHeight, state::targetHeading,
                             String::toIntOrNullWithFallback, { it in 0..360 })
                     )
                 )
@@ -139,9 +140,9 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
             AutoFlightScreenState.LateralMode.COORDINATES -> {
                 val string: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(baseX, baseY, Component.translatable("menu.flightassistant.autoflight.target.coordinates")))
                 refreshableElements.add(string)
-                val xEditBox: TypeStrictEditBox<Int> = this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth + 4, baseHeight, state.targetCoordinatesX, { state.targetCoordinatesX = it }, String::toIntOrNullWithFallback))
+                val xEditBox: TypeStrictEditBox<Int> = this.addRenderableWidget(TypeStrictEditBox(string.x + string.width, string.y - 2, baseWidth + 4, baseHeight, state::targetCoordinatesX, { TypeStrictEditBox.convertAsCoordinates(computers, Axis.X, it) }))
                 refreshableElements.add(xEditBox)
-                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(xEditBox.x + xEditBox.width + 4, xEditBox.y, xEditBox.width, xEditBox.height, state.targetCoordinatesZ, { state.targetCoordinatesZ = it }, String::toIntOrNullWithFallback)))
+                refreshableElements.add(this.addRenderableWidget(TypeStrictEditBox(xEditBox.x + xEditBox.width + 4, xEditBox.y, xEditBox.width, xEditBox.height, state::targetCoordinatesZ, { TypeStrictEditBox.convertAsCoordinates(computers, Axis.Z, it) })))
             }
 
             AutoFlightScreenState.LateralMode.FLIGHT_PLAN -> Unit
