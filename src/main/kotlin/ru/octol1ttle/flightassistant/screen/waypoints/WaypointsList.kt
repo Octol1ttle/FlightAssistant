@@ -102,7 +102,18 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
         }
 
         override fun isDragging(): Boolean {
-            return super.isDragging() && !isOrigin()
+            return super.isDragging() && !isOrigin() && state.phaseMarker != PhaseMarker.TAKEOFF
+        }
+
+        fun canMoveTo(index: Int): Boolean {
+            if (state.phaseMarker == PhaseMarker.APPROACH) {
+                return index <= list.state.waypoints.indexOfFirst { it.phaseMarker == PhaseMarker.LANDING }
+            }
+            if (state.phaseMarker == PhaseMarker.LANDING) {
+                return index > list.state.waypoints.indexOfFirst { it.phaseMarker == PhaseMarker.APPROACH }
+            }
+
+            return this.index != index && index > list.state.waypoints.indexOfFirst { it.phaseMarker == PhaseMarker.TAKEOFF }
         }
 
 //? if >=1.21.9 {
@@ -124,15 +135,16 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
                 guiGraphics.fill(x - 7, top + 2, x - 5, top + height - 2, ChatFormatting.RED.color!! or (255 shl 24))
             }
 
-            val anyDragging = list.children().any(Entry::isDragging)
+            val dragging = list.children().singleOrNull(Entry::isDragging)
             val showDragVisual = this.isDragging && Util.getMillis() - holdStartMillis >= 200
             if (this.isDragging) {
                 if (showDragVisual || !hovering) {
                     guiGraphics.renderOutline(x - 3, top, width - 70, height, whiteColor)
                 }
             } else {
-                if (anyDragging && hovering) {
-                    val y = if (mouseY >= top + ITEM_HEIGHT / 2) top + ITEM_HEIGHT else top
+                val offset = if (mouseY >= top + ITEM_HEIGHT / 2) 1 else 0
+                val y = top + ITEM_HEIGHT * offset
+                if (dragging is WaypointEntry && dragging.canMoveTo(this.index + offset) && hovering) {
                     guiGraphics.hLine(x - 3, width - 80, y - 3, grayColor)
                 }
             }
@@ -199,7 +211,7 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
                 buttonRight -= button.width + 5
                 button.x = buttonRight
                 button.y = y + 2
-                button.visible = !anyDragging && !showDragVisual
+                button.visible = dragging == null && !showDragVisual
             }
             setLandButton.active = state.phaseMarker != PhaseMarker.LANDING
             setApproachButton.active = state.phaseMarker != PhaseMarker.APPROACH
@@ -270,15 +282,17 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             val entryAtPosition = list.getEntryAtPosition(mouseX, mouseY)
             val waypoints = list.state.waypoints
             if (this.isDragging) {
-                if (entryAtPosition is WaypointEntry && entryAtPosition.state != this.state && waypoints.remove(this.state)) {
+                if (entryAtPosition is WaypointEntry && entryAtPosition.state != this.state) {
                     val top = list.getRowTop(list.toListIndex(entryAtPosition.index))
                     val offset = if (mouseY >= top + ITEM_HEIGHT / 2) 1 else 0
-                    waypoints.add(waypoints.indexOf(entryAtPosition.state) + offset, this.state)
-                    list.rebuildEntries()
-                    callSuper()
-                    return true
+                    if (this.canMoveTo(waypoints.indexOf(entryAtPosition.state) + offset) && waypoints.remove(this.state)) {
+                        waypoints.add(waypoints.indexOf(entryAtPosition.state) + offset, this.state)
+                        list.rebuildEntries()
+                        callSuper()
+                        return true
+                    }
                 }
-                if (mouseY > list.endY && waypoints.remove(this.state)) {
+                if (mouseY > list.endY && this.canMoveTo(waypoints.size) && waypoints.remove(this.state)) {
                     waypoints.add(this.state)
                     list.rebuildEntries()
                     callSuper()
@@ -339,7 +353,9 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             }
             null -> {}
         }
-        if (children().any(Entry::isDragging) && mouseY >= endY) {
+
+        val dragging = children().singleOrNull(Entry::isDragging)
+        if (dragging is WaypointEntry && dragging.canMoveTo(state.waypoints.size) && mouseY >= endY) {
             guiGraphics.hLine(this.rowLeft + 32, width - 80, endY - 3, grayColor)
         }
     }
