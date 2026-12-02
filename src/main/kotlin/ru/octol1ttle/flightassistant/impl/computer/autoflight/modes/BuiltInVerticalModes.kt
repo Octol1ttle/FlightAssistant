@@ -26,7 +26,7 @@ data class VerticalSpeedVerticalMode(val targetVerticalSpeed: Double, override v
     }
 
     companion object {
-        private val controller: PIDController = PIDController(1.8, 0.1, 0.35, 10, -85.0, 85.0)
+        private val controller: PIDController = PIDController(3.1, 1.1, 0.7, 6, -85.0, 85.0)
     }
 }
 
@@ -66,6 +66,6 @@ data class ManagedAltitudeVerticalMode(val originX: Int, val originZ: Int, val o
         val currentTarget: Double = Mth.lerp(trackProgress, originAltitude.toDouble(), targetAltitude.toDouble())
         val currentDiff: Double = currentTarget - computers.data.altitude
 
-        return VerticalSpeedVerticalMode(targetVerticalSpeed + currentDiff).getControlInput(computers).copy(text = text)
+        return VerticalSpeedVerticalMode(targetVerticalSpeed + currentDiff * 2).getControlInput(computers).copy(text = text)
     }
 }
