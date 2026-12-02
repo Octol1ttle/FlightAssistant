@@ -4,9 +4,9 @@ class LimitedFIFOQueue<T>(private val maxSize: Int): Collection<T> {
     private val backingList: MutableList<T> = ArrayList()
 
     fun add(element: T) {
-        backingList.add(0, element)
+        backingList.add(element)
         if (backingList.size > maxSize) {
-            backingList.removeLast()
+            backingList.removeFirst()
         }
     }
 
