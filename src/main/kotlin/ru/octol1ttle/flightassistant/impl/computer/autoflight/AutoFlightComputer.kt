@@ -100,13 +100,13 @@ class AutoFlightComputer(computers: ComputerBus) : Computer(computers) {
         if (query is PitchComputer.TargetPitchQuery) {
             val mode = activeVerticalMode ?: return
             val input = mode.getControlInput(computers) ?: return
-            query.respond(input.copy(text = mode.textOverride ?: input.text, deltaTimeMultiplier = 1.5f, status = ControlInput.Status.fromBooleans(autopilot)))
+            query.respond(input.copy(text = mode.textOverride ?: input.text, deltaTimeMultiplier = 3.0f, status = ControlInput.Status.fromBooleans(autopilot)))
         }
 
         if (query is HeadingComputer.TargetHeadingQuery) {
             val mode = activeLateralMode ?: return
             val input = mode.getControlInput(computers) ?: return
-            query.respond(input.copy(text = mode.textOverride ?: input.text, deltaTimeMultiplier = 1.5f, status = ControlInput.Status.fromBooleans(autopilot)))
+            query.respond(input.copy(text = mode.textOverride ?: input.text, deltaTimeMultiplier = 3.0f, status = ControlInput.Status.fromBooleans(autopilot)))
         }
 
         if (query is RollComputer.TargetRollQuery && autopilot) {
