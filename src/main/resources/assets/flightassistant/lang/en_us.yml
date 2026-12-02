@@ -10,6 +10,7 @@ alert.flightassistant: # TODO: get rid of alert categories, more flexible alert 
     roll_fault: ROLL CTL FAULT
     autopilot_off: AP OFF
     auto_thrust_off: A/THR OFF
+    no_target_speed: NO TARGET SPEED
   elytra:
     .: ELYTRA
     fault: STATUS FAULT

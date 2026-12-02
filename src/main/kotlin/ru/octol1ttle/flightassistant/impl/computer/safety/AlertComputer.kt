@@ -20,6 +20,7 @@ import ru.octol1ttle.flightassistant.config.FAConfig
 import ru.octol1ttle.flightassistant.impl.alert.AlertSoundInstance
 import ru.octol1ttle.flightassistant.impl.alert.autoflight.AutoThrustOffAlert
 import ru.octol1ttle.flightassistant.impl.alert.autoflight.AutopilotOffAlert
+import ru.octol1ttle.flightassistant.impl.alert.autoflight.NoTargetSpeedAlert
 import ru.octol1ttle.flightassistant.impl.alert.elytra.ElytraDurabilityCriticalAlert
 import ru.octol1ttle.flightassistant.impl.alert.elytra.ElytraDurabilityLowAlert
 import ru.octol1ttle.flightassistant.impl.alert.fault.DisplayFaultAlert
@@ -77,6 +78,7 @@ class AlertComputer(computers: ComputerBus, private val soundManager: SoundManag
                 .add(ComputerFaultAlert(computers, RollComputer.ID, Component.translatable("alert.flightassistant.autoflight.roll_fault")))
                 .add(AutopilotOffAlert(computers))
                 .add(AutoThrustOffAlert(computers))
+                .add(NoTargetSpeedAlert(computers))
         )
         register(
             AlertCategory(Component.translatable("alert.flightassistant.elytra"))

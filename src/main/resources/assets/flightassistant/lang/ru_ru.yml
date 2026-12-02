@@ -14,6 +14,7 @@ alert.flightassistant:
     roll_fault: ОТКАЗ УПР КРЕНОМ
     autopilot_off: АП ОТКЛ
     auto_thrust_off: А/ТЯГА ОТКЛ
+    no_target_speed: НЕТ ЦЕЛ СКОР
   elytra:
     .: ЭЛИТРЫ
     fault: ОТКАЗ СТАТУС
