@@ -54,7 +54,7 @@ class WaypointsScreenState(
         }
 
         val landing = waypoints.singleOrNull { it.phaseMarker == PhaseMarker.LANDING }
-        if (landing != null && !waypoints.any { it.phaseMarker == PhaseMarker.APPROACH}) {
+        if (landing != null && !waypoints.any { it.phaseMarker == PhaseMarker.APPROACH }) {
             problems.add(Problem(landing, true, Component.translatable("menu.flightassistant.fms.problems.no_approach_start")))
         }
     }

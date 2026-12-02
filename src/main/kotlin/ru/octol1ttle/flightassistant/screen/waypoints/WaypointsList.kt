@@ -358,32 +358,32 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             if (waypoint.phaseMarker != PhaseMarker.NONE) {
                 when (waypoint.phaseMarker) {
                     PhaseMarker.TAKEOFF -> {
-                        addEntry(PhaseEntry(this.width, Component.literal("Takeoff")))
+                        addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.takeoff")))
                         currentPhase = FlightPlanComputer.FlightPhase.TAKEOFF
                     }
                     PhaseMarker.APPROACH -> {
-                        addEntry(PhaseEntry(this.width, Component.literal("Approach")))
+                        addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.approach")))
                         currentPhase = FlightPlanComputer.FlightPhase.APPROACH
                     }
                     PhaseMarker.LANDING -> {
-                        addEntry(PhaseEntry(this.width, Component.literal("Landing")))
+                        addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.landing")))
                         currentPhase = FlightPlanComputer.FlightPhase.LANDING
                     }
                     else -> {}
                 }
             } else if (currentPhase == FlightPlanComputer.FlightPhase.LANDING) {
-                addEntry(PhaseEntry(this.width, Component.literal("Go around")))
+                addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.go_around")))
                 currentPhase = FlightPlanComputer.FlightPhase.GO_AROUND
             } else if (currentPhase == FlightPlanComputer.FlightPhase.GO_AROUND) {
                 // Don't switch phase
             } else if (i < cruiseStart && currentPhase != FlightPlanComputer.FlightPhase.CLIMB) {
-                addEntry(PhaseEntry(this.width, Component.literal("Climb")))
+                addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.climb")))
                 currentPhase = FlightPlanComputer.FlightPhase.CLIMB
             } else if (i == cruiseStart && currentPhase != FlightPlanComputer.FlightPhase.CRUISE) {
-                addEntry(PhaseEntry(this.width, Component.literal("Cruise")))
+                addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.cruise")))
                 currentPhase = FlightPlanComputer.FlightPhase.CRUISE
             } else if (i > cruiseEnd && currentPhase != FlightPlanComputer.FlightPhase.DESCEND) {
-                addEntry(PhaseEntry(this.width, Component.literal("Descend")))
+                addEntry(PhaseEntry(this.width, Component.translatable("menu.flightassistant.fms.phase.descend")))
                 currentPhase = FlightPlanComputer.FlightPhase.DESCEND
             }
 
