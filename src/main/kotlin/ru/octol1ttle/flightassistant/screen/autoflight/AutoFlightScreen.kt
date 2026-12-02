@@ -8,6 +8,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.core.Direction.Axis
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
+import ru.octol1ttle.flightassistant.api.util.extensions.setColor
 import ru.octol1ttle.flightassistant.api.util.extensions.toFloatOrNullWithFallback
 import ru.octol1ttle.flightassistant.api.util.extensions.toIntOrNullWithFallback
 import ru.octol1ttle.flightassistant.screen.FABaseScreen
@@ -25,6 +26,10 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
 
     override fun init() {
         super.init()
+
+        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE) { _: Button? ->
+            this.onClose()
+        }.pos(this.width - 90, this.height - 30).width(80).build())
 
         val baseY: Int = this.height / 3
 
@@ -47,6 +52,16 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
                 computers.autoflight.setAutopilot(!computers.autoflight.autopilot, false)
             })
 
+        if (computers.autoflight.isDisabledOrFaulted()) {
+            flightDirectors.visible = false
+            autoThrust.visible = false
+            autopilot.visible = false
+
+            val text = if (computers.autoflight.faulted) Component.translatable("menu.flightassistant.autoflight.computer_faulted") else Component.translatable("menu.flightassistant.autoflight.computer_disabled")
+            this.addRenderableWidget(SmartStringWidget(this.width / 2, this.height / 2 - 5, text.setColor(ChatFormatting.YELLOW.color!!)).middleAligned())
+            return
+        }
+
         val thrustMode: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(flightDirectors.baseX - 50, baseY, Component.translatable("menu.flightassistant.autoflight.thrust.mode")))
         this.addRenderableWidget(CycleTextOnlyButton(thrustMode.x + thrustMode.width, thrustMode.y, AutoFlightScreenState.ThrustMode.entries, state.thrustMode) { state.thrustMode = it; refreshEditBoxes() })
         val verticalMode: SmartStringWidget = this.addRenderableWidget(SmartStringWidget(flightDirectors.baseX - 50, baseY + 64, Component.translatable("menu.flightassistant.autoflight.vertical.mode")))
@@ -55,10 +70,6 @@ class AutoFlightScreen(parent: Screen) : FABaseScreen(parent, Component.translat
         this.addRenderableWidget(CycleTextOnlyButton(lateralMode.x + lateralMode.width, lateralMode.y, AutoFlightScreenState.LateralMode.entries, state.lateralMode) { state.lateralMode = it; refreshEditBoxes() })
 
         refreshEditBoxes()
-
-        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE) { _: Button? ->
-            this.onClose()
-        }.pos(this.width - 90, this.height - 30).width(80).build())
     }
 
     override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {

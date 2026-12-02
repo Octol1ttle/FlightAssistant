@@ -416,6 +416,8 @@ menu.flightassistant:
         flightassistant:thrust: Компьютер тяги
   autoflight:
     .: Выбрать режимы автополёта
+    computer_disabled: АВТО ПОЛЕТ СИСТ ВЫКЛ
+    computer_faulted: АВТО ПОЛЕТ ОТКАЗ СИСТ
     disabled: ВЫКЛ
     enabled: ВКЛ
     flight_directors: 'УКАЗ ПОЛ %s'

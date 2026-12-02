@@ -412,6 +412,8 @@ menu.flightassistant:
         flightassistant:thrust: Thrust computer
   autoflight:
     .: Select autoflight modes
+    computer_disabled: AUTO FLT SYS OFF
+    computer_faulted: AUTO FLT SYS FAULT
     disabled: 'OFF'
     enabled: 'ON'
     flight_directors: 'FLT DIR %s'
