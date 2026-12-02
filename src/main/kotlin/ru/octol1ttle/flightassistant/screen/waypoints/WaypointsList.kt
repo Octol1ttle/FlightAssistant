@@ -2,6 +2,7 @@ package ru.octol1ttle.flightassistant.screen.waypoints
 
 import dev.isxander.yacl3.api.NameableEnum
 import net.minecraft.ChatFormatting
+import net.minecraft.Util
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.*
 import net.minecraft.client.gui.components.events.GuiEventListener
@@ -11,7 +12,6 @@ import net.minecraft.network.chat.Component
 import ru.octol1ttle.flightassistant.FlightAssistant.mc
 import ru.octol1ttle.flightassistant.api.computer.ComputerBus
 import ru.octol1ttle.flightassistant.api.flightplan.ActiveSegment
-import ru.octol1ttle.flightassistant.api.util.FATickCounter
 import ru.octol1ttle.flightassistant.api.util.extensions.*
 import ru.octol1ttle.flightassistant.impl.computer.autoflight.FlightPlanComputer
 import ru.octol1ttle.flightassistant.api.flightplan.Waypoint.PhaseMarker
@@ -94,7 +94,7 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
         var index: Int = 0
 
         private var hovering: Boolean = false
-        private var holdStartTime: Int = 0
+        private var holdStartMillis: Long = 0
 
         private fun isOrigin(): Boolean {
             val tracking = list.state.tracking
@@ -125,14 +125,14 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             }
 
             val anyDragging = list.children().any(Entry::isDragging)
-            val showDragVisual = this.isDragging && FATickCounter.totalTicks - holdStartTime >= 4
+            val showDragVisual = this.isDragging && Util.getMillis() - holdStartMillis >= 200
             if (this.isDragging) {
                 if (showDragVisual || !hovering) {
                     guiGraphics.renderOutline(x - 3, top, width - 70, height, whiteColor)
                 }
             } else {
                 if (anyDragging && hovering) {
-                    guiGraphics.renderOutline(x - 3, top - 3, width - 70, 1, grayColor)
+                    guiGraphics.hLine(x - 3, width - 80, top - 3, grayColor)
                 }
             }
 
@@ -247,7 +247,7 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
 //?}
             if (this.hovering && button == 0) {
                 if (!this.isDragging) {
-                    holdStartTime = FATickCounter.totalTicks
+                    holdStartMillis = Util.getMillis()
                 }
                 this.isDragging = true
                 callSuper()
