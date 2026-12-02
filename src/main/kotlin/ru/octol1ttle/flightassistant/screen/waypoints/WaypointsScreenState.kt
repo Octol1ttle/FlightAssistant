@@ -54,8 +54,15 @@ class WaypointsScreenState(
         }
 
         val landing = waypoints.singleOrNull { it.phaseMarker == PhaseMarker.LANDING }
-        if (landing != null && !waypoints.any { it.phaseMarker == PhaseMarker.APPROACH }) {
-            problems.add(Problem(landing, true, Component.translatable("menu.flightassistant.fms.problems.no_approach_start")))
+        if (landing != null) {
+            val approach = waypoints.singleOrNull { it.phaseMarker == PhaseMarker.APPROACH }
+            if (approach == null) {
+                problems.add(Problem(landing, true, Component.translatable("menu.flightassistant.fms.problems.no_approach_start")))
+            } else {
+                for (waypoint in waypoints.subList(waypoints.indexOf(approach), waypoints.indexOf(landing)).filter { it.altitude < landing.altitude }) {
+                    problems.add(Problem(waypoint, false, Component.translatable("menu.flightassistant.fms.problems.approach_lower_than_landing")))
+                }
+            }
         }
     }
 

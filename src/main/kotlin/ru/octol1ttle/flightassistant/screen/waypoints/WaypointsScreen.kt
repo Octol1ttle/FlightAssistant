@@ -123,7 +123,7 @@ class WaypointsScreen(parent: Screen) : FABaseScreen(parent, Component.translata
         resetTakeoffLanding.visible = state.waypoints.any { it.phaseMarker != Waypoint.PhaseMarker.NONE }
 
         val hasUnsavedChanges: Boolean = !state.equals(WaypointsScreenState.load(computers.plan))
-        apply.active = hasUnsavedChanges && state.problems.isEmpty()
+        apply.active = hasUnsavedChanges && !state.problems.any { it.severe }
         undo.active = hasUnsavedChanges
         done.active = !hasUnsavedChanges
 

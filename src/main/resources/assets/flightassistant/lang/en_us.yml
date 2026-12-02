@@ -459,6 +459,7 @@ menu.flightassistant:
       adjacent_with_same_position: 'There are adjacent waypoints with the same position (X: %s | Z: %s)'
       no_approach_start: No approach start waypoint is set
       not_enough_waypoints: At least two waypoints are required
+      approach_lower_than_landing: An approach waypoint has a lower altitude than the landing waypoint
     phase:
       takeoff: Takeoff
       climb: Climb

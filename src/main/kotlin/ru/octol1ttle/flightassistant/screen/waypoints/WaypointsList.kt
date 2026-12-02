@@ -131,8 +131,10 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
             val y = top + 2
             val y1 = y + 10
 
-            if (WaypointsScreen.problems.any { it.waypoint == state }) {
-                guiGraphics.fill(x - 7, y, x - 5, top + 20, ChatFormatting.RED.color!! or (255 shl 24))
+            val problems = WaypointsScreen.problems.filter { it.waypoint == state }
+            if (problems.isNotEmpty()) {
+                val color = if (problems.any { it.severe }) ChatFormatting.RED.color!! else ChatFormatting.YELLOW.color!!
+                guiGraphics.fill(x - 7, y, x - 5, top + 20, color or (255 shl 24))
             }
 
             val dragging = list.children().singleOrNull(Entry::isDragging)

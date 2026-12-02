@@ -463,6 +463,7 @@ menu.flightassistant:
       adjacent_with_same_position: 'Соседние точки маршрута имеют одинаковые координаты (X: %s | Z: %s)'
       no_approach_start: Не задана точка начала захода на посадку
       not_enough_waypoints: Требуется как минимум две точки маршрута
+      approach_lower_than_landing: Точка захода на посадку имеет высоту ниже точки посадки
     phase:
       takeoff: Взлёт
       climb: Набор высоты
