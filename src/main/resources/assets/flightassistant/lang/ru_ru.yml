@@ -12,9 +12,7 @@ alert.flightassistant:
     heading_fault: ОТКАЗ УПР КУРСОМ
     pitch_fault: ОТКАЗ УПР УГЛ НАКЛ
     roll_fault: ОТКАЗ УПР КРЕНОМ
-    autopilot_off:
-      .: АП ОТКЛ
-      push_to_silence: ' -КЛАВИША ОТКЛ АП: НАЖАТЬ ДЛЯ ЗАГЛУШ'
+    autopilot_off: АП ОТКЛ
     auto_thrust_off: А/ТЯГА ОТКЛ
   elytra:
     .: ЭЛИТРЫ

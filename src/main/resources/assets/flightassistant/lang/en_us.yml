@@ -8,9 +8,7 @@ alert.flightassistant: # TODO: get rid of alert categories, more flexible alert 
     pitch_fault: PITCH CTL FAULT
     heading_fault: HDG CTL FAULT # TODO: it's a yaw controller
     roll_fault: ROLL CTL FAULT
-    autopilot_off:
-      .: AP OFF
-      push_to_silence: ' -AP DISC KEY: PUSH TO SILENCE'
+    autopilot_off: AP OFF
     auto_thrust_off: A/THR OFF
   elytra:
     .: ELYTRA
