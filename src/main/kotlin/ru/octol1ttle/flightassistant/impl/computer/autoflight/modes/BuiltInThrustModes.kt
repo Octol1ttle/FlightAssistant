@@ -11,6 +11,17 @@ import kotlin.math.pow
 
 data class SpeedThrustMode(override val targetSpeed: Int, override val textOverride: Component? = null) : AutoFlightComputer.ThrustMode, AutoFlightComputer.FollowsSpeedMode {
     override fun getControlInput(computers: ComputerBus): ControlInput {
+        val thrustSource = computers.thrust.getThrustSource()
+        if (thrustSource != null) {
+            val thrust = thrustSource.getThrustForTargetSpeed(targetSpeed)
+            if (thrust != null) {
+                return ControlInput(
+                    thrust,
+                    Component.translatable("mode.flightassistant.thrust.speed")
+                )
+            }
+        }
+
         val currentThrust: Float = computers.thrust.targetThrust
         val currentSpeed: Double = computers.data.forwardVelocityPerSecond.length()
         val acceleration: Double = computers.data.forwardAcceleration * SharedConstants.TICKS_PER_SECOND

@@ -24,6 +24,17 @@ interface ThrustSource {
     fun tickThrust(currentThrust: Float) {}
 
     /**
+     * Calculates the thrust required to meet the target [speed].
+     * If null is returned, the required thrust is calculated reactively based on speed and acceleration.
+     *
+     * @param speed the speed that needs to be held.
+     * @return the calculated thrust, in the range `[-1.0, 1.0]`
+     */
+    fun getThrustForTargetSpeed(speed: Int): Float? {
+        return null
+    }
+
+    /**
      * Defines the priority, which determines which thrust source to choose in the case there are multiple sources active.
      * In the case there are multiple thrust sources with the same priority, a single thrust source will be ticked. Which one exactly is determined by mod loading order
      */

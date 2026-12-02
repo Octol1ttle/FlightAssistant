@@ -149,6 +149,10 @@ class FireworkComputer(computers: ComputerBus, private val mc: Minecraft) : Comp
         }
     }
 
+    override fun getThrustForTargetSpeed(speed: Int): Float {
+        return (speed / FIREWORK_SPEED).coerceIn(0.0f..1.0f)
+    }
+
     override fun <Response> handleQuery(query: ComputerQuery<Response>) {
         if (query is StatusDisplay.StatusMessageQuery && computers.thrust.getThrustSource() == this) {
             query.respond(Component.translatable("status.flightassistant.firework_count", safeFireworkCount))
