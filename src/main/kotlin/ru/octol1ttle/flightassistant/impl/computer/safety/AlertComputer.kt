@@ -156,6 +156,14 @@ class AlertComputer(computers: ComputerBus, private val soundManager: SoundManag
         categories.add(category)
     }
 
+    fun anyActive(): Boolean {
+        return categories.any { it.activeAlerts.any() }
+    }
+
+    fun anyIgnored(): Boolean {
+        return categories.any { it.ignoredAlerts.any() }
+    }
+
     fun dismiss(all: Boolean) {
         for (category: AlertCategory in categories) {
             if (category.activeAlerts.isEmpty()) {

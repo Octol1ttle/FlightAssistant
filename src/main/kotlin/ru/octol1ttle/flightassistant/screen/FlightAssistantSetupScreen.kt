@@ -196,6 +196,9 @@ class FlightAssistantSetupScreen : FABaseScreen(null, Component.translatable("me
     }
 
     override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+        dismissAlertButton.active = computers.alert.anyActive()
+        recallAlertButton.active = computers.alert.anyIgnored()
+
         if (hasShiftDown) {
             dismissAlertButton.message = Component.translatable("menu.flightassistant.alerts.dismiss_all")
             recallAlertButton.message = Component.translatable("menu.flightassistant.alerts.recall_all")
