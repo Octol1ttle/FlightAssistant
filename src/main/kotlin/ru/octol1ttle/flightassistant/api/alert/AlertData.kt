@@ -59,13 +59,7 @@ class AlertData(@Deprecated("Waiting for an enhanced priority system (.defineOrd
                 soundEvent("dont_sink"),
                 LoopType.CONSTANT_VOLUME
             ) { FAConfig.hud.warningColor.rgb }
-        val FORCE_AUTOPILOT_OFF =
-            AlertData(
-                800,
-                soundEvent("autopilot_off"),
-                LoopType.CONSTANT_VOLUME
-            ) { FAConfig.hud.dangerColor.rgb }
-        val PLAYER_AUTOPILOT_OFF =
+        val AUTOPILOT_OFF =
             AlertData(
                 900,
                 soundEvent("autopilot_off"),

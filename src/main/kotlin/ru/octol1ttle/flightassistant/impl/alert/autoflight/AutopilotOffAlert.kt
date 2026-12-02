@@ -13,7 +13,7 @@ import ru.octol1ttle.flightassistant.api.util.extensions.warningColor
 
 class AutopilotOffAlert(computers: ComputerBus) : Alert(computers), ECAMAlert {
     override val data: AlertData
-        get() = if (computers.autoflight.autopilotAlert) AlertData.FORCE_AUTOPILOT_OFF else AlertData.PLAYER_AUTOPILOT_OFF
+        get() = AlertData.AUTOPILOT_OFF
     private var age: Int = 0
     private var wasAutopilot: Boolean = false
 
