@@ -90,7 +90,7 @@ class FlightAssistantSetupScreen : FABaseScreen(null, Component.translatable("me
                 val title = "Save flight plan"
                 val description = "Flight plans"
 
-                val path = TinyFileDialogs.tinyfd_saveFileDialog(title, PLANS_PATH.resolve("flight_plan.json").toAbsolutePath().toString(), patterns, description)
+                val path = TinyFileDialogs.tinyfd_saveFileDialog(title, PLANS_PATH.resolve("flight_plan-" + Util.getFilenameFormattedDateTime() + ".json").toAbsolutePath().toString(), patterns, description)
                 if (path != null) {
                     FileWriter(path).use { it.write(Json.encodeToString(computers.plan.waypoints)) }
 
