@@ -39,7 +39,6 @@ object FlightAssistant {
     internal fun init() {
         logger.info("Initializing (stage 1)")
         FAConfig.load()
-        FAKeyMappings.setup()
         ClientLifecycleEvent.CLIENT_STARTED.register {
             logger.info("Initializing (stage 2)")
             HudDisplayHost.sendRegistrationEvent(ComputerHost)

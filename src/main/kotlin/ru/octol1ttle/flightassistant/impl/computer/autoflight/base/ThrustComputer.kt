@@ -30,7 +30,7 @@ class ThrustComputer(computers: ComputerBus) : Computer(computers) {
         val inputs: List<ControlInput> = computers.dispatchQuery(TargetThrustQuery).sortedBy { it.priority.value }
         val maxInput = inputs.getActiveHighestPriority().maxByOrNull { it.target }
 
-        val activeInput = if (!FAKeyMappings.isHoldingThrust()) maxInput else null
+        val activeInput = if (!FAKeyMappings.overrideThrust()) maxInput else null
         val newTarget =
             if (activeInput?.status == ControlInput.Status.ACTIVE) activeInput.target
             else manualThrust

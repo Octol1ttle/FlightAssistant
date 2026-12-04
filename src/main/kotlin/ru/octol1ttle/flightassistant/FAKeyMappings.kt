@@ -8,7 +8,7 @@ import ru.octol1ttle.flightassistant.api.computer.ComputerBus
 import ru.octol1ttle.flightassistant.config.FAConfig
 import ru.octol1ttle.flightassistant.screen.FlightAssistantSetupScreen
 
-object FAKeyMappings {
+internal object FAKeyMappings {
 //? if >=1.21.9 {
     /*private val DEFAULT_CATEGORY = KeyMapping.Category.register(FlightAssistant.id("main"))
     private val THRUST_CATEGORY = KeyMapping.Category.register(FlightAssistant.id("thrust"))
@@ -19,42 +19,23 @@ object FAKeyMappings {
 
     internal val keyMappings: MutableList<KeyMapping> = ArrayList()
 
-    lateinit var toggleEnabled: KeyMapping
+    val toggleEnabled: KeyMapping = addKeyMapping("toggle_enabled", -1)
 
-    lateinit var openFlightAssistantSetup: KeyMapping
+    val openFlightAssistantSetup: KeyMapping = addKeyMapping("open_flightassistant_setup", GLFW.GLFW_KEY_KP_ENTER)
 
-    lateinit var toggleFlightDirectors: KeyMapping
-    lateinit var toggleAutoThrust: KeyMapping
-    lateinit var toggleAutopilot: KeyMapping
+    val toggleFlightDirectors: KeyMapping = addKeyMapping("toggle_flight_directors", GLFW.GLFW_KEY_KP_1)
+    val toggleAutoThrust: KeyMapping = addKeyMapping("toggle_auto_thrust", GLFW.GLFW_KEY_KP_2)
+    val toggleAutopilot: KeyMapping = addKeyMapping("toggle_autopilot", GLFW.GLFW_KEY_KP_3)
 
-    lateinit var globalAutomationOverride: KeyMapping
+    val globalAutomationOverride: KeyMapping = addKeyMapping("global_automation_override", GLFW.GLFW_KEY_LEFT_ALT)
 
-    lateinit var hideCurrentAlert: KeyMapping
-    lateinit var showHiddenAlert: KeyMapping
+    val hideCurrentAlert: KeyMapping = addKeyMapping("hide_current_alert", GLFW.GLFW_KEY_KP_0)
+    val showHiddenAlert: KeyMapping = addKeyMapping("show_hidden_alert", GLFW.GLFW_KEY_KP_DECIMAL)
 
-    lateinit var setIdleThrust: KeyMapping
-    lateinit var decreaseThrust: KeyMapping
-    lateinit var increaseThrust: KeyMapping
-    lateinit var setMaxThrust: KeyMapping
-
-    fun setup() {
-        toggleEnabled = addKeyMapping("toggle_enabled", -1)
-        openFlightAssistantSetup = addKeyMapping("open_flightassistant_setup", GLFW.GLFW_KEY_KP_ENTER)
-
-        toggleFlightDirectors = addKeyMapping("toggle_flight_directors", GLFW.GLFW_KEY_KP_1)
-        toggleAutoThrust = addKeyMapping("toggle_auto_thrust", GLFW.GLFW_KEY_KP_2)
-        toggleAutopilot = addKeyMapping("toggle_autopilot", GLFW.GLFW_KEY_KP_3)
-
-        globalAutomationOverride = addKeyMapping("global_automation_override", GLFW.GLFW_KEY_LEFT_ALT)
-
-        hideCurrentAlert = addKeyMapping("hide_current_alert", GLFW.GLFW_KEY_KP_0)
-        showHiddenAlert = addKeyMapping("show_hidden_alert", GLFW.GLFW_KEY_KP_DECIMAL)
-
-        setIdleThrust = addKeyMapping("set_idle", GLFW.GLFW_KEY_LEFT, THRUST_CATEGORY)
-        decreaseThrust = addKeyMapping("decrease_thrust", GLFW.GLFW_KEY_DOWN, THRUST_CATEGORY)
-        increaseThrust = addKeyMapping("increase_thrust", GLFW.GLFW_KEY_UP, THRUST_CATEGORY)
-        setMaxThrust = addKeyMapping("set_max", GLFW.GLFW_KEY_RIGHT, THRUST_CATEGORY)
-    }
+    val setIdleThrust: KeyMapping = addKeyMapping("set_idle", GLFW.GLFW_KEY_LEFT, THRUST_CATEGORY)
+    val decreaseThrust: KeyMapping = addKeyMapping("decrease_thrust", GLFW.GLFW_KEY_DOWN, THRUST_CATEGORY)
+    val increaseThrust: KeyMapping = addKeyMapping("increase_thrust", GLFW.GLFW_KEY_UP, THRUST_CATEGORY)
+    val setMaxThrust: KeyMapping = addKeyMapping("set_max", GLFW.GLFW_KEY_RIGHT, THRUST_CATEGORY)
 
 //? if >=1.21.9 {
     /*private fun addKeyMapping(translationKey: String, code: Int, category: KeyMapping.Category = DEFAULT_CATEGORY): KeyMapping {
@@ -109,7 +90,7 @@ object FAKeyMappings {
         }
     }
 
-    fun isHoldingThrust(): Boolean {
+    fun overrideThrust(): Boolean {
         return setIdleThrust.isDown || setMaxThrust.isDown
     }
 }
