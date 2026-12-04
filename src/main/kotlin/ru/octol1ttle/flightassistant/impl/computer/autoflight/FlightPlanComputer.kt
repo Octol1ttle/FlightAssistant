@@ -182,8 +182,8 @@ class FlightPlanComputer(computers: ComputerBus) : Computer(computers) {
         val textOverride =
             if (target.phaseMarker == Waypoint.PhaseMarker.LANDING) Component.translatable("mode.flightassistant.vertical.glide_slope")
             else null
-        return if (origin != null) ManagedAltitudeVerticalMode(origin.posX, origin.posZ, origin.altitude, target.posX, target.posZ, target.altitude, textOverride)
-        else SelectedAltitudeVerticalMode(target.altitude, textOverride)
+        return if (origin != null) AltitudeWithPathVerticalMode(origin.posX, origin.posZ, origin.altitude, target.posX, target.posZ, target.altitude, textOverride)
+        else AltitudeVerticalMode(target.altitude, textOverride)
     }
 
     fun getLateralMode(): AutoFlightComputer.LateralMode? {
@@ -192,8 +192,8 @@ class FlightPlanComputer(computers: ComputerBus) : Computer(computers) {
         val textOverride =
             if (target.phaseMarker == Waypoint.PhaseMarker.LANDING) Component.translatable("mode.flightassistant.lateral.localizer")
             else null
-        return if (origin != null) TrackNavigationLateralMode(origin.posX, origin.posZ, target.posX, target.posZ, textOverride)
-        else DirectCoordinatesLateralMode(target.posX, target.posZ)
+        return if (origin != null) PathLateralMode(origin.posX, origin.posZ, target.posX, target.posZ, textOverride)
+        else CoordinatesLateralMode(target.posX, target.posZ)
     }
 
     override fun <Response> handleQuery(query: ComputerQuery<Response>) {

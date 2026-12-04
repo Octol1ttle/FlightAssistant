@@ -17,21 +17,21 @@ data class HeadingLateralMode(override val targetHeading: Int, override val text
     }
 }
 
-data class DirectCoordinatesLateralMode(override val targetX: Int, override val targetZ: Int, override val textOverride: Component? = null) : AutoFlightComputer.LateralMode, AutoFlightComputer.FollowsCoordinatesMode {
+data class CoordinatesLateralMode(override val targetX: Int, override val targetZ: Int, override val textOverride: Component? = null) : AutoFlightComputer.LateralMode, AutoFlightComputer.FollowsCoordinatesMode {
     override fun getControlInput(computers: ComputerBus): ControlInput {
         return ControlInput(
             pointsToDirection(targetX + 0.5, targetZ + 0.5, computers.data.x, computers.data.z).toFloat() + 180.0f,
-            Component.translatable("mode.flightassistant.lateral.direct_coordinates")
+            Component.translatable("mode.flightassistant.lateral.coordinates")
         )
     }
 }
 
-data class TrackNavigationLateralMode(val originX: Int, val originZ: Int, override val targetX: Int, override val targetZ: Int, override val textOverride: Component? = null) : AutoFlightComputer.LateralMode, AutoFlightComputer.FollowsCoordinatesMode {
+data class PathLateralMode(val originX: Int, val originZ: Int, override val targetX: Int, override val targetZ: Int, override val textOverride: Component? = null) : AutoFlightComputer.LateralMode, AutoFlightComputer.FollowsCoordinatesMode {
     override fun getControlInput(computers: ComputerBus): ControlInput {
         val targetCoordinates: Vector2d = getTargetCoordinates(computers)
         return ControlInput(
             pointsToDirection(targetCoordinates.x, targetCoordinates.y, computers.data.x, computers.data.z).toFloat() + 180.0f,
-            Component.translatable("mode.flightassistant.lateral.track_navigation")
+            Component.translatable("mode.flightassistant.lateral.path")
         )
     }
 

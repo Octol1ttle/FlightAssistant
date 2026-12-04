@@ -30,27 +30,27 @@ data class VerticalSpeedVerticalMode(val targetVerticalSpeed: Double, override v
     }
 }
 
-data class SelectedAltitudeVerticalMode(override val targetAltitude: Int, override val textOverride: Component? = null) : AutoFlightComputer.VerticalMode, AutoFlightComputer.FollowsAltitudeMode {
+data class AltitudeVerticalMode(override val targetAltitude: Int, override val textOverride: Component? = null) : AutoFlightComputer.VerticalMode, AutoFlightComputer.FollowsAltitudeMode {
     override fun getControlInput(computers: ComputerBus): ControlInput {
         val diff: Double = targetAltitude - computers.data.altitude
         val text: Component = if (abs(diff) <= 10.0) {
             Component.translatable("mode.flightassistant.vertical.altitude.hold")
         } else if (diff >= 0) {
-            Component.translatable("mode.flightassistant.vertical.altitude.open.climb")
+            Component.translatable("mode.flightassistant.vertical.altitude.climb")
         } else {
-            Component.translatable("mode.flightassistant.vertical.altitude.open.descend")
+            Component.translatable("mode.flightassistant.vertical.altitude.descend")
         }
 
         return VerticalSpeedVerticalMode((targetAltitude - computers.data.altitude) / 2.0).getControlInput(computers).copy(text = text)
     }
 }
 
-data class ManagedAltitudeVerticalMode(val originX: Int, val originZ: Int, val originAltitude: Int, val targetX: Int, val targetZ: Int, override val targetAltitude: Int, override val textOverride: Component? = null) : AutoFlightComputer.VerticalMode, AutoFlightComputer.FollowsAltitudeMode {
+data class AltitudeWithPathVerticalMode(val originX: Int, val originZ: Int, val originAltitude: Int, val targetX: Int, val targetZ: Int, override val targetAltitude: Int, override val textOverride: Component? = null) : AutoFlightComputer.VerticalMode, AutoFlightComputer.FollowsAltitudeMode {
     override fun getControlInput(computers: ComputerBus): ControlInput {
         val totalDiff: Double = targetAltitude - computers.data.altitude
         val text: Component =
             if (abs(totalDiff) <= 10.0)
-                if (targetAltitude == computers.plan.getCruiseAltitude()) Component.translatable("mode.flightassistant.vertical.altitude.cruise")
+                if (targetAltitude == computers.plan.getCruiseAltitude()) Component.translatable("mode.flightassistant.vertical.altitude.with_path.cruise")
                 else Component.translatable("mode.flightassistant.vertical.altitude.hold")
             else if (totalDiff > 0) Component.translatable("mode.flightassistant.vertical.altitude.managed.climb")
             else Component.translatable("mode.flightassistant.vertical.altitude.managed.descend")
