@@ -496,9 +496,9 @@ mode.flightassistant:
       max: MAN MAX
     idle: THR IDLE
     max: THR MAX
-    speed: SPEED
-    climb: THR CLB
-    descend: THR DES
+    speed: THR SPEED
+    climb: THR CLIMB
+    descend: THR DESC
   vertical:
     override: PITCH OVRD
     void_protection: VOID PROT
@@ -508,21 +508,21 @@ mode.flightassistant:
     terrain_escape: TERR ESC
     pitch: PITCH
     altitude:
-      hold: ALT HOLD
-      cruise: ALT CRZ
-      open:
-        climb: OP CLB
-        descend: OP DES
-      managed:
-        climb: CLIMB
-        descend: DESCEND
-    glide_slope: G/S
-    go_around: GA ALT
+      selected:
+        hold: ALT HOLD
+        climb: ALT CLIMB
+        descend: ALT DESC
+      flight_plan:
+        cruise: FPL CRUISE
+        hold: FPL HOLD
+        climb: FPL CLIMB
+        descend: FPL DESC
+    land: LAND
   lateral:
-    heading: HDG
-    direct_coordinates: DIR COORDS
-    track_navigation: TRK NAV
-    localizer: LOC
+    heading: HEADING
+    coordinates: COORDS
+    path: FPL PATH
+    runway_align: RWY ALIGN
 
 # TODO: stop using this
 short.flightassistant:

@@ -180,7 +180,7 @@ class FlightPlanComputer(computers: ComputerBus) : Computer(computers) {
         val origin: Waypoint? = getEnrouteOrigin()
         val target: Waypoint = getEnrouteTarget() ?: return null
         val textOverride =
-            if (target.phaseMarker == Waypoint.PhaseMarker.LANDING) Component.translatable("mode.flightassistant.vertical.glide_slope")
+            if (target.phaseMarker == Waypoint.PhaseMarker.LANDING) Component.translatable("mode.flightassistant.vertical.land")
             else null
         return if (origin != null) AltitudeWithPathVerticalMode(origin.posX, origin.posZ, origin.altitude, target.posX, target.posZ, target.altitude, textOverride)
         else AltitudeVerticalMode(target.altitude, textOverride)
@@ -190,7 +190,7 @@ class FlightPlanComputer(computers: ComputerBus) : Computer(computers) {
         val origin: Waypoint? = getEnrouteOrigin()
         val target: Waypoint = getEnrouteTarget() ?: return null
         val textOverride =
-            if (target.phaseMarker == Waypoint.PhaseMarker.LANDING) Component.translatable("mode.flightassistant.lateral.localizer")
+            if (target.phaseMarker == Waypoint.PhaseMarker.LANDING) Component.translatable("mode.flightassistant.lateral.runway_align")
             else null
         return if (origin != null) PathLateralMode(origin.posX, origin.posZ, target.posX, target.posZ, textOverride)
         else CoordinatesLateralMode(target.posX, target.posZ)

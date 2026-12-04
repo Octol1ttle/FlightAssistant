@@ -500,7 +500,7 @@ mode.flightassistant:
       max: РУЧН МАКС
     idle: ТЯГА МАЛ
     max: ТЯГА МАКС
-    speed: СКОР
+    speed: ТЯГА СКОР
     climb: ТЯГА НАБОР
     descend: ТЯГА СНИЖ
   vertical:
@@ -512,21 +512,21 @@ mode.flightassistant:
     terrain_escape: ЗЕМЛ ИЗБЕЖ
     pitch: УГОЛ
     altitude:
-      hold: ВЫС УДЕРЖ
-      cruise: ВЫС КРЕЙС
-      open:
-        climb: СВ НАБОР
-        descend: СВ СНИЖ
-      managed:
-        climb: НАБОР
-        descend: СНИЖ
-    glide_slope: ГЛИССАДА
-    go_around: ВТ.КР ВЫС
+      selected:
+        hold: ВЫС УДЕРЖ
+        climb: ВЫС НАБОР
+        descend: ВЫС СНИЖ
+      flight_plan:
+        cruise: ФПЛ КРЕЙС
+        hold: ФПЛ УДЕРЖ
+        climb: ФПЛ НАБОР
+        descend: ФПЛ СНИЖ
+    land: ПОСАДКА
   lateral:
     heading: КУРС
-    direct_coordinates: ПРЯМ КООРД
-    track_navigation: НАВ ТРАЕКТ
-    localizer: ПОСАД.КУРС
+    coordinates: КООРД
+    path: ФПЛ ПУТЬ
+    runway_align: ВПП ВЫРАВН
 
 short.flightassistant:
   alert: ПРЕДУПР

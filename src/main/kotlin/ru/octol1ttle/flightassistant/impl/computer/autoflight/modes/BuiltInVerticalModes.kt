@@ -34,11 +34,11 @@ data class AltitudeVerticalMode(override val targetAltitude: Int, override val t
     override fun getControlInput(computers: ComputerBus): ControlInput {
         val diff: Double = targetAltitude - computers.data.altitude
         val text: Component = if (abs(diff) <= 10.0) {
-            Component.translatable("mode.flightassistant.vertical.altitude.hold")
+            Component.translatable("mode.flightassistant.vertical.altitude.selected.hold")
         } else if (diff >= 0) {
-            Component.translatable("mode.flightassistant.vertical.altitude.climb")
+            Component.translatable("mode.flightassistant.vertical.altitude.selected.climb")
         } else {
-            Component.translatable("mode.flightassistant.vertical.altitude.descend")
+            Component.translatable("mode.flightassistant.vertical.altitude.selected.descend")
         }
 
         return VerticalSpeedVerticalMode((targetAltitude - computers.data.altitude) / 2.0).getControlInput(computers).copy(text = text)
@@ -50,10 +50,10 @@ data class AltitudeWithPathVerticalMode(val originX: Int, val originZ: Int, val 
         val totalDiff: Double = targetAltitude - computers.data.altitude
         val text: Component =
             if (abs(totalDiff) <= 10.0)
-                if (targetAltitude == computers.plan.getCruiseAltitude()) Component.translatable("mode.flightassistant.vertical.altitude.with_path.cruise")
-                else Component.translatable("mode.flightassistant.vertical.altitude.hold")
-            else if (totalDiff > 0) Component.translatable("mode.flightassistant.vertical.altitude.managed.climb")
-            else Component.translatable("mode.flightassistant.vertical.altitude.managed.descend")
+                if (targetAltitude == computers.plan.getCruiseAltitude()) Component.translatable("mode.flightassistant.vertical.altitude.flight_plan.cruise")
+                else Component.translatable("mode.flightassistant.vertical.altitude.flight_plan.hold")
+            else if (totalDiff > 0) Component.translatable("mode.flightassistant.vertical.altitude.flight_plan.climb")
+            else Component.translatable("mode.flightassistant.vertical.altitude.flight_plan.descend")
 
         val origin: Vector2d = vec2dFromInts(originX, originZ)
         val track: Vector2d = vec2dFromInts(targetX, targetZ).sub(origin)
