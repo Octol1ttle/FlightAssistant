@@ -49,13 +49,12 @@ class AutomationModesDisplay(computers: ComputerBus) : Display(computers) {
         }
 
         if (computers.thrust.manualThrust != 0.0f) {
-            thrustDisplay.render(
-                guiGraphics,
-                if (computers.thrust.manualThrust == 1.0f) Component.translatable("mode.flightassistant.thrust.manual.max").setColor(secondaryColor)
+            val text =
+                if (computers.thrust.manualThrust == 1.0f) Component.translatable("mode.flightassistant.thrust.manual.max")
                 else if (computers.thrust.manualThrust < 0.0f) Component.translatable("mode.flightassistant.thrust.manual.reverse")
-                else Component.translatable("mode.flightassistant.thrust.manual"),
-                ControlInput.Status.ACTIVE, if (thrustUnusable) cautionColor else null
-            )
+                else Component.translatable("mode.flightassistant.thrust.manual")
+
+            thrustDisplay.render(guiGraphics, text.setColor(secondaryColor), ControlInput.Status.ACTIVE, if (thrustUnusable) cautionColor else null)
             return
         }
 
