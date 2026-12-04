@@ -106,6 +106,10 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
         }
 
         fun canMoveTo(index: Int): Boolean {
+            if (this.index == index || index <= list.state.waypoints.indexOfFirst { it.phaseMarker == PhaseMarker.TAKEOFF }) {
+                return false
+            }
+
             if (state.phaseMarker == PhaseMarker.APPROACH) {
                 return index <= list.state.waypoints.indexOfFirst { it.phaseMarker == PhaseMarker.LANDING }
             }
@@ -113,7 +117,7 @@ class WaypointsList(y0: Int, y1: Int, width: Int, val computers: ComputerBus, va
                 return index > list.state.waypoints.indexOfFirst { it.phaseMarker == PhaseMarker.APPROACH }
             }
 
-            return this.index != index && index > list.state.waypoints.indexOfFirst { it.phaseMarker == PhaseMarker.TAKEOFF }
+            return true
         }
 
 //? if >=1.21.9 {
